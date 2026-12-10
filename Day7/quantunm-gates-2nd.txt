@@ -1,0 +1,298 @@
+1. Three-Qubit Superposition**
+
+```
+// 1. Apply Hadamard gates to all three qubits.
+// What measurement probabilities do you expect?
+
+h q[0];
+h q[1];
+h q[2];
+```
+
+2. Quantum Rotation Operations**
+
+```
+// 2. Apply RX, RY and RZ rotations to three qubits.
+// How does each rotation affect the quantum state?
+
+rx(pi/2) q[0];
+ry(pi/3) q[1];
+rz(pi/4) q[2];
+
+h q[0];
+```
+
+### **3. Three-Qubit State Preparation**
+
+```
+// 3. Prepare the quantum state |101> using X gates.
+// What will be the final measurement result?
+
+x q[0];
+x q[2];
+```
+
+### **4. Quantum Phase Operations**
+
+```
+// 4. Apply H gates to all qubits, followed by S and T gates.
+// Do phase gates change measurement probabilities directly?
+
+h q[0];
+h q[1];
+h q[2];
+
+s q[0];
+t q[1];
+```
+
+### **5. Sequential Quantum Gates**
+
+```
+// 5. Apply multiple gates sequentially to three qubits.
+// Determine the final state after each operation.
+
+x q[0];
+h q[0];
+z q[0];
+
+h q[1];
+y q[1];
+
+x q[2];
+h q[2];
+```
+
+### **6. GHZ State Preparation**
+
+```
+// 6. Create a three-qubit GHZ state using H and CNOT gates.
+// Which measurement outcomes are possible?
+
+h q[0];
+
+cx q[0], q[1];
+cx q[0], q[2];
+```
+
+### **7. Bell Pair with Independent Qubit**
+
+```
+// 7. Entangle the first two qubits and prepare the third qubit in |1>.
+// What measurement outcomes can occur?
+
+h q[0];
+cx q[0], q[1];
+
+x q[2];
+```
+
+### **8. Controlled-Z Operation**
+
+```
+// 8. Apply Hadamard gates to all qubits and then a CZ gate.
+// How does the controlled-Z gate affect the phase?
+
+h q[0];
+h q[1];
+h q[2];
+
+cz q[0], q[2];
+```
+
+### **9. Toffoli Gate Operation**
+
+```
+// 9. Apply X gates to the first two qubits.
+// Use a Toffoli gate to flip the third qubit.
+// What is the final state?
+
+x q[0];
+x q[1];
+
+ccx q[0], q[1], q[2];
+```
+
+### **10. Controlled Rotation**
+
+```
+// 10. Apply X to the control qubit.
+// Perform a controlled RY rotation on the second qubit.
+// Apply H to the third qubit.
+// What measurement probabilities do you expect?
+
+x q[0];
+
+cry(pi/2) q[0], q[1];
+
+h q[2];
+```
+
+### **11. W-State Preparation**
+
+```
+// 11. Prepare a three-qubit W state using RY, CNOT and CRY gates.
+// What are the three possible measurement outcomes?
+
+ry(1.9106332362) q[0];
+
+cx q[0], q[1];
+
+cry(-0.7853981634) q[1], q[2];
+
+cx q[0], q[1];
+```
+
+### **12. Qubit Swapping**
+
+```
+// 12. Prepare different states on the first and third qubits.
+// Use three CNOT gates to exchange their states.
+// What is the final state?
+
+x q[0];
+h q[2];
+
+cx q[0], q[2];
+cx q[2], q[0];
+cx q[0], q[2];
+```
+
+### **13. Quantum Phase Flip**
+
+```
+// 13. Create superposition on all three qubits.
+// Apply Z to the second qubit and then apply H again.
+// What is the final measurement result?
+
+h q[0];
+h q[1];
+h q[2];
+
+z q[1];
+
+h q[0];
+h q[1];
+h q[2];
+```
+
+### **14. Three-Qubit Quantum Oracle**
+
+```
+// 14. Create superposition on all three qubits.
+// Implement CCZ using H-CCX-H.
+// Which quantum state receives a phase flip?
+
+h q[0];
+h q[1];
+h q[2];
+
+h q[2];
+ccx q[0], q[1], q[2];
+h q[2];
+```
+
+### **15. Quantum Interference**
+
+```
+// 15. Apply H to all qubits.
+// Apply Z to the first qubit.
+// Apply H again to demonstrate quantum interference.
+// What is the final measurement result?
+
+h q[0];
+h q[1];
+h q[2];
+
+z q[0];
+
+h q[0];
+h q[1];
+h q[2];
+```
+
+### **16. Controlled Rotation with Independent Qubit**
+
+```
+// 16. Put the first qubit into superposition.
+// Apply a controlled RY rotation to the second qubit.
+// Independently rotate the third qubit.
+// What measurement outcomes are possible?
+
+h q[0];
+
+cry(pi/3) q[0], q[1];
+
+ry(pi/4) q[2];
+```
+
+### **17. Three-Qubit Entanglement**
+
+```
+// 17. Create entanglement using two consecutive CNOT gates.
+// Apply Z to the second qubit.
+// How does this affect the resulting quantum state?
+
+h q[0];
+
+cx q[0], q[1];
+
+cx q[1], q[2];
+
+z q[1];
+```
+
+### **18. Quantum State Manipulation**
+
+```
+// 18. Prepare different quantum states using X, H and RY.
+// Apply CNOT and CZ gates.
+// Determine the final measurement probabilities.
+
+x q[0];
+h q[1];
+
+ry(pi/3) q[2];
+
+cx q[0], q[1];
+
+cz q[1], q[2];
+```
+
+### **19. Qubit Swapping and Rotation**
+
+```
+// 19. Prepare three different quantum states.
+// Exchange the first and third qubits using SWAP.
+// Apply RX, RY and RZ rotations.
+// What is the final measurement distribution?
+
+x q[0];
+h q[1];
+x q[2];
+
+swap q[0], q[2];
+
+rx(pi/2) q[0];
+ry(pi/3) q[1];
+rz(pi/4) q[2];
+```
+
+### **20. Multiple Controlled Gates**
+
+```
+// 20. Apply Hadamard gates to the first two qubits.
+// Prepare the third qubit in |1>.
+// Apply CCX and CZ gates followed by H.
+// What are the possible measurement outcomes?
+
+h q[0];
+h q[1];
+
+x q[2];
+
+ccx q[0], q[1], q[2];
+
+cz q[0], q[2];
+
+h q[2];
